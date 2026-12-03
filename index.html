@@ -304,7 +304,7 @@ footer .soc a.wa-soc{--gl:rgba(37,211,102,.45)}
 
 <script>
 // ===== EDIT ME =====
-const CONFIG={whatsapp:"919529121667",email:"3.dost.002085@gmail.com"}; // country code + number, digits only
+const CONFIG={whatsapp:"919529121667",email:"yurexateam@gmail.com"}; // country code + number, digits only
 const PROJECTS=[
  {industry:"E-commerce & D2C",objective:"Increase online orders",platform:"Google Shopping + Meta",strategy:"Product-feed clean-up, prospecting plus retargeting split",metrics:"Return on ad spend, cost per order",results:"More orders at a lower cost per sale"},
  {industry:"Local services",objective:"Generate qualified enquiries",platform:"Google Search + Meta Lead Ads",strategy:"Location-based search campaigns with a short lead form",metrics:"Cost per lead, lead quality",results:"A steady flow of qualified enquiries"},
@@ -384,8 +384,11 @@ push("generate_lead",{form:"strategy_discussion"});
 try{window.gtag&&gtag("event","generate_lead");window.fbq&&fbq("track","Lead")}catch(_){}
 const link=wa(txt);
 const mail="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Strategy discussion request from "+v("name"))+"&body="+encodeURIComponent(txt);
-$("#result").innerHTML=`<div class="ok">Thank you, ${h(v("name"))}. Your details are ready. Send them on <a href="${link}" target="_blank" rel="noopener"><strong>WhatsApp</strong></a> or by <a href="${mail}"><strong>email</strong></a> so we can reply.</div>`;
-window.open(link,"_blank","noopener")});
+const btn=f.querySelector('[type=submit]'),res=$('#result'),nm=v('name'),data={_subject:'New strategy enquiry from '+nm,_captcha:'false',_template:'table',_honey:'',_replyto:v('email'),name:nm,email:v('email'),phone:v('phone'),brand:v('brand'),industry:v('industry')||'-',website:v('url')||'-',services:svc,budget:v('budget')||'-',goal:v('goal'),message:v('msg')||'-'};
+btn.disabled=true;btn.textContent='Sending...';
+const reset=()=>{btn.disabled=false;btn.textContent='Request a Free Strategy Discussion'};
+fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(String(d.success)!=='true')throw 0;reset();f.reset();res.innerHTML=`<div class='ok'>Thank you, ${h(nm)}. Your enquiry has been sent and I will get back to you soon. Want a faster reply? <a href='${link}' target='_blank' rel='noopener'><strong>Message me on WhatsApp</strong></a>.</div>`}).catch(()=>{reset();res.innerHTML=`<div class='ok' style='background:#fdecea'>Sorry, the form could not be sent right now. Please send your details by <a href='${mail}'><strong>email</strong></a> or <a href='${link}' target='_blank' rel='noopener'><strong>WhatsApp</strong></a>.</div>`});
+});
 // Hero 3D scene
 (function(){
 const root=$('#journey'),stage=$('#stage'),hero=$('.hero'),N=6,W=26,X0=100,Y0=372,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
