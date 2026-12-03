@@ -49,7 +49,40 @@ nav a:hover{color:var(--blue-d)}
 nav .btn{padding:10px 20px;color:#fff}
 @media(max-width:860px){nav a:not(.btn){display:none}}
 @media(max-width:520px){.brand{font-size:1.05rem}nav .btn{padding:9px 14px;font-size:.85rem}}
-.hero{padding:56px 0 72px;background:linear-gradient(180deg,var(--sky) 0,var(--bg) 100%)}
+.hero{padding:56px 0 72px;background:linear-gradient(180deg,var(--sky) 0,var(--bg) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#263238 1px,transparent 1.2px);background-size:26px 26px;opacity:.07;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero .wrap{position:relative;z-index:1}
+.blobs{position:absolute;inset:0;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(64px);opacity:.6;animation:dr 14s ease-in-out infinite}
+.blobs i:nth-child(1){width:380px;height:380px;background:var(--green);left:-90px;bottom:-60px}
+.blobs i:nth-child(2){width:420px;height:420px;background:var(--blue);opacity:.28;right:-80px;top:-100px;animation-delay:-5s}
+.blobs i:nth-child(3){width:300px;height:300px;background:#fff;left:42%;top:30%;animation-delay:-9s}
+@keyframes dr{50%{transform:translate(40px,30px) scale(1.12)}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.hero .wrap>div:first-child>*{animation:up .8s both}
+.hero .wrap>div:first-child>:nth-child(2){animation-delay:.1s}
+.hero .wrap>div:first-child>:nth-child(3){animation-delay:.2s}
+.hero .wrap>div:first-child>:nth-child(4){animation-delay:.3s}
+.stage{position:relative;perspective:1100px}
+.scene{transform-style:preserve-3d;transform:rotateY(calc(var(--px,0)*7deg)) rotateX(calc(var(--py,0)*-5deg));transition:transform .2s ease-out;filter:drop-shadow(0 30px 30px rgba(38,50,56,.12))}
+.hero .scene svg{width:100%;height:auto;overflow:visible;display:block}
+#tr{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.gchip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(38,50,56,.14);font-size:.82rem;font-weight:700;transform:translate3d(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*1px),0);animation:fl 6s ease-in-out infinite}
+.gchip.b{animation-delay:-2s}.gchip.c{animation-delay:-4s}
+@keyframes fl{50%{translate:0 -9px}}
+.hero .gchip svg{width:56px;height:18px;fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;overflow:visible}
+.gchip .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(124,203,154,.7)}70%,100%{box-shadow:0 0 0 9px rgba(124,203,154,0)}}
+@media(max-width:600px){.gchip{font-size:.7rem;padding:7px 10px;gap:6px}.hero .gchip svg{width:36px}}
+.btn.metal,.btn.metal:hover{background:linear-gradient(135deg,#4a82ee 0%,#2B63CF 38%,#17469f 52%,#3f77e0 75%,#2B63CF 100%);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.25),0 10px 24px rgba(43,99,207,.35)}
+.btn.silver,.btn.silver:hover{background:linear-gradient(135deg,#fff 0%,#dbe4e8 35%,#f6f9fa 52%,#bfccd2 78%,#eef3f5 100%);color:var(--ink);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.12),0 10px 24px rgba(38,50,56,.16)}
+.metal,.silver{position:relative;overflow:hidden;isolation:isolate}
+.metal::before,.silver::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 70px at var(--mx,30%) var(--my,50%),rgba(255,255,255,.75),transparent 70%);opacity:0;transition:opacity .25s}
+.metal:hover::before,.silver:hover::before{opacity:1}
+.metal::after,.silver::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sh 4s ease-in-out infinite;z-index:-1}
+@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
+.metal:hover,.silver:hover{transform:translateY(-3px) scale(1.03)}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
 .hero .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 .hero svg{width:100%;height:auto;overflow:visible}
@@ -85,7 +118,7 @@ nav .btn{padding:10px 20px;color:#fff}
 @media(max-width:900px){.stairs{grid-template-columns:1fr;border-left:3px solid var(--green);padding-left:18px}.step,.step:nth-child(n){margin-bottom:0}.step:not(:last-child)::after{display:none}.step span{display:block}}
 .proj dl{margin:12px 0 0;font-size:.92rem;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 .proj dt{color:var(--mute)}.proj dd{margin:0;font-weight:500}
-.demo{background:#fff6d6;border-radius:8px;padding:6px 12px;font-size:.82rem;margin-bottom:12px;display:inline-block}
+.demo{background:var(--sky);font-weight:700;border-radius:8px;padding:6px 12px;font-size:.82rem;margin-bottom:12px;display:inline-block}
 form{background:#fff;border-radius:28px;padding:34px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:18px}
 form .full{grid-column:1/-1}
 label,legend{font-weight:700;font-size:.92rem;display:block;margin-bottom:6px}
@@ -102,26 +135,105 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:
 summary{font-weight:700;cursor:pointer;font-family:'Bricolage Grotesque';font-size:1.1rem}
 details p{margin:12px 0 0;color:var(--mute)}
 .final{background:var(--ink);color:#fff;text-align:center;border-radius:36px;padding:70px 24px}
-.final .btn{background:var(--green);color:var(--ink)}
+.final .btn{margin:6px}
 footer{padding:44px 0 110px;font-size:.92rem;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 footer a{margin-right:16px}.soc{display:flex;gap:12px;margin-bottom:18px}.soc a{margin:0;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink)}.soc a:hover{background:var(--blue-d);color:#fff}.soc svg{width:20px;height:20px;fill:currentColor}
 .sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(248,249,246,.96);border-top:1px solid var(--line);gap:10px}
 .sticky a{flex:1;text-align:center;padding:13px}
 @media(max-width:700px){.sticky{display:flex}}
+.btn svg{width:18px;height:18px;fill:currentColor;vertical-align:-3px;margin-right:8px}
+.btn.wa,.btn.wa:hover{background:linear-gradient(135deg,#5cf59a 0%,#25D366 38%,#17a851 52%,#25D366 78%,#4ee38a 100%);color:#06301a;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.18),0 10px 24px rgba(37,211,102,.35)}
+.wa{position:relative;overflow:hidden;isolation:isolate}
+.wa::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sh 4s ease-in-out infinite;z-index:-1}
+.wa:hover{transform:translateY(-3px) scale(1.03)}
+.card.svc{background:linear-gradient(180deg,#fff,#f6fbff);box-shadow:0 14px 34px rgba(38,50,56,.07);transition:transform .3s,box-shadow .3s}
+.card.svc:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(57,120,232,.16)}
+.card.svc h3{font-size:1.3rem}
+.card.svc ul{list-style:none;padding:0;margin:14px 0 0}
+.card.svc li{position:relative;padding:7px 0 7px 22px;border-bottom:1px dashed var(--line)}
+.card.svc li:last-child{border-bottom:0}
+.card.svc li::before{content:'';position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.card.svc:nth-child(even) li::before{background:var(--blue)}
+.ftcard{width:100%;background:linear-gradient(160deg,#fff,var(--sky));border:1px solid var(--line);border-radius:32px;padding:40px 36px 22px;box-shadow:0 24px 60px rgba(38,50,56,.08)}
+.ftgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+@media(max-width:760px){.ftgrid{grid-template-columns:1fr}.ftcard{padding:30px 22px 20px}}
+.ftbrand{font:800 1.4rem 'Bricolage Grotesque',sans-serif;color:var(--ink)}
+.ftcol p{margin:8px 0 22px;max-width:30ch}
+.ftcol h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:14px}
+.ftcol a{display:block;margin:0 0 10px;text-decoration:none;color:var(--ink);font-weight:500}
+.ftcol a:hover{color:var(--blue-d)}
+.ftbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1px solid rgba(38,50,56,.12);font-size:.85rem}
+.ftbar a{margin:0 0 0 16px;color:var(--mute)}
+footer .soc{display:flex;gap:18px;margin:0}
+footer .soc a{position:relative;width:54px;height:54px;margin:0;border:0;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--ic);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -5px 7px rgba(0,0,0,.25),0 6px 0 var(--ic-d),0 16px 20px rgba(38,50,56,.25);transition:transform .2s,box-shadow .2s}
+footer .soc a:hover{background:var(--ic);transform:translateY(-5px) rotate(-5deg)}
+footer .soc a:active{transform:translateY(5px);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -5px 7px rgba(0,0,0,.25),0 1px 0 var(--ic-d),0 4px 8px rgba(38,50,56,.25)}
+footer .soc svg{width:26px;height:26px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+footer .soc a:nth-child(1){--ic:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 82%,#4f5bd5);--ic-d:#7a2a9c}
+footer .soc a:nth-child(2){--ic:linear-gradient(135deg,#3a9be8,#0A66C2);--ic-d:#064785}
+footer .soc a:nth-child(3){--ic:linear-gradient(135deg,#4b94ff,#1877F2);--ic-d:#0f4fb0}
+footer .soc a.wa-soc{--ic:linear-gradient(135deg,#5cf59a,#25D366);--ic-d:#128C4B}
+footer .soc a{isolation:isolate;border-radius:18px;background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--ic);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.7),inset 0 -9px 14px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.18),0 10px 18px var(--gl),0 3px 5px rgba(38,50,56,.22)}
+footer .soc a:hover{background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--ic)}
+footer .soc a:active{transform:translateY(2px) scale(.96);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),inset 0 -5px 9px rgba(0,0,0,.3),0 3px 6px var(--gl)}
+footer .soc a::before{content:'';position:absolute;left:3px;right:3px;top:3px;height:48%;border-radius:15px 15px 50% 50%/15px 15px 22% 22%;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.06));pointer-events:none}
+footer .soc a::after{content:'';position:absolute;left:14%;right:14%;bottom:-15px;height:9px;border-radius:50%;background:rgba(38,50,56,.28);filter:blur(5px);z-index:-1}
+footer .soc svg{position:relative;z-index:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35)) drop-shadow(0 -1px 0 rgba(255,255,255,.25))}
+footer .soc a:nth-child(1){--gl:rgba(214,41,118,.4)}
+footer .soc a:nth-child(2){--gl:rgba(10,102,194,.4)}
+footer .soc a:nth-child(3){--gl:rgba(24,119,242,.4)}
+footer .soc a.wa-soc{--gl:rgba(37,211,102,.45)}
+.fbtns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.fbtns .btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;font-size:.92rem;text-align:center;margin:0}
+.fbtns #result{flex:1 1 100%}
+.fwbox{position:relative;overflow:hidden;margin-top:40px;padding:34px 26px 26px;border-radius:32px;background:linear-gradient(160deg,#fff,var(--sky));border:1px solid var(--line);box-shadow:0 24px 60px rgba(38,50,56,.08)}
+.fwbox::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#263238 1px,transparent 1.2px);background-size:24px 24px;opacity:.06;pointer-events:none}
+.fwbox .stairs{position:relative;margin-top:0;gap:16px}
+.step{padding:20px 18px 22px;border-radius:22px;box-shadow:0 12px 28px rgba(38,50,56,.08);transition:transform .25s,background .25s,box-shadow .25s}
+.step:hover{transform:translateY(-6px)}
+.step b{width:40px;height:40px;background:linear-gradient(135deg,#7CCB9A,#9ad6f0);color:var(--ink);font-weight:800;box-shadow:0 6px 12px rgba(57,120,232,.25)}
+.step span{display:block;font-size:.88rem;line-height:1.45}
+.step[aria-expanded=true]{box-shadow:0 20px 40px rgba(38,50,56,.25)}
+.step:not(:last-child)::after{width:16px;height:0;background:none;border-top:3px dotted var(--blue)}
+@media(max-width:900px){.fwbox{padding:24px 16px 16px}}
+.fw2{margin-top:40px}
+.fwtrack{position:relative;display:grid;grid-template-columns:repeat(6,1fr)}
+.fwline{position:absolute;left:calc(100%/12);right:calc(100%/12);top:27px;height:6px;border-radius:6px;background:var(--line)}
+.fwline i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .5s}
+.fwn{position:relative;z-index:1;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);text-align:center;padding:0}
+.fwn b{display:flex;margin:0 auto 10px;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font:800 1.2rem 'Bricolage Grotesque',sans-serif;background:#fff;border:3px solid var(--line);transition:all .3s}
+.fwn.done b{background:var(--green);border-color:var(--green)}
+.fwn[aria-selected=true] b{background:var(--blue-d);border-color:var(--blue-d);color:#fff;transform:scale(1.15);box-shadow:0 0 0 8px rgba(57,120,232,.18)}
+.fwn span{font-weight:700;font-size:.92rem}
+.fwpanel{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:34px 38px;box-shadow:0 24px 60px rgba(38,50,56,.08)}
+.fwbig{font:800 clamp(4rem,9vw,7rem)/1 'Bricolage Grotesque',sans-serif;background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fwbody h3{font-size:1.7rem}
+.fwbody p{color:var(--mute);max-width:52ch}
+.fwbody ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.fwbody li{padding-left:26px;position:relative}
+.fwbody li::before{content:'';position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--green)}
+.fwctl{display:flex;gap:12px;flex-wrap:wrap}
+.fwctl .btn{padding:11px 20px}
+.fwviz{display:flex;align-items:flex-end;gap:8px;height:150px}
+.fwviz i{width:22px;border-radius:8px 8px 4px 4px;background:var(--line);transform-origin:bottom;transition:background .4s,transform .4s}
+.fwviz i.on{background:linear-gradient(var(--blue),var(--green))}
+.fwviz i.cur{transform:scaleY(1.08);box-shadow:0 8px 16px rgba(57,120,232,.3)}
+@media(max-width:860px){.fwpanel{grid-template-columns:1fr;padding:26px 22px;gap:14px}.fwviz{height:90px}.fwbig{font-size:3.6rem}}
+@media(max-width:560px){.fwn span{display:none}.fwn b{width:42px;height:42px;font-size:1rem}.fwline{top:21px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="#top" aria-label="NILLESSH.MARKETER home">NILLESSH.MARKETER<i></i></a>
-<nav aria-label="Main"><a href="#what">Approach</a><a href="#services">Services</a><a href="#framework">Framework</a><a href="#work">Work</a><a href="#faq">FAQ</a><a class="btn" href="#contact" data-cta="header">Free strategy call</a></nav></div></header>
+<nav aria-label="Main"><a href="#what">Approach</a><a href="#services">Services</a><a href="#framework">Framework</a><a href="#work">Work</a><a href="#faq">FAQ</a><a class="btn metal" href="#contact" data-cta="header">Free strategy call</a></nav></div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
 <div><p style="font-weight:700;color:var(--blue-d)">Performance Marketing That Drives Business Growth.</p>
 <h1>Turn Your Advertising Investment Into Measurable Business Growth.</h1>
 <p class="lead">I help businesses reach the right audience, generate qualified leads, optimize advertising campaigns, and make smarter marketing decisions through data-driven performance marketing.</p>
-<div class="btns"><a class="btn" href="#contact" data-cta="hero_primary">Let’s Grow Your Business</a><a class="btn ghost" href="#what">Explore My Approach</a></div></div>
-<figure style="margin:0"><div id="journey"></div><figcaption class="cap">Illustration of the journey from ad spend to growth. Chips show the metrics I track; no figures are shown.</figcaption></figure>
+<div class="btns"><a class="btn metal" href="#contact" data-cta="hero_primary">Let’s Grow Your Business <span aria-hidden="true">→</span></a><a class="btn silver" href="#what">Explore My Approach</a></div></div>
+<div class='stage' id='stage'><div class='scene'><div id='journey'></div></div><div class='gchip a' style='left:0;top:4%;--d:16'><i class='dot'></i>Click-through rate<svg viewBox='0 0 60 18' aria-hidden='true'><path d='M2 15 L14 10 L26 12 L40 5 L58 2'/></svg></div><div class='gchip b' style='left:27%;top:30%;--d:-10'><i class='dot'></i>Cost per lead<svg viewBox='0 0 60 18' aria-hidden='true'><path d='M2 3 L14 6 L26 10 L40 11 L58 15'/></svg></div><div class='gchip c' style='right:0;top:2%;--d:22'><i class='dot'></i>Return on ad spend<svg viewBox='0 0 60 18' aria-hidden='true'><path d='M2 15 L14 11 L26 12 L40 6 L58 2'/></svg></div></div>
 </div></section>
 
 <section id="what"><div class="wrap">
@@ -138,8 +250,8 @@ footer a{margin-right:16px}.soc{display:flex;gap:12px;margin-bottom:18px}.soc a{
 
 <section id="framework"><div class="wrap">
 <h2>My Performance Marketing Framework</h2>
-<p class="lead">Six steps that climb from understanding your business to scaling what works. Select a step to open it.</p>
-<div class="stairs" id="stairs"></div>
+<p class="lead">Six steps that climb from understanding your business to scaling what works. Select a step, or press Next, to see what happens at each stage.</p>
+<div class="fw2" id="fw2"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -154,7 +266,7 @@ footer a{margin-right:16px}.soc{display:flex;gap:12px;margin-bottom:18px}.soc a{
 
 <section id="work" class="band"><div class="wrap">
 <h2>Campaign &amp; Strategy Showcase</h2>
-<p class="lead">These are clearly labelled demo projects that show how I structure a campaign. Real case studies replace them once approved by clients.</p>
+<p class="lead">Here is how I plan campaigns for different kinds of businesses: the goal, the platforms, the strategy and the numbers I watch to keep improving results.</p>
 <div class="grid g3 proj" id="projs" style="margin-top:34px"></div>
 </div></section>
 
@@ -173,7 +285,7 @@ footer a{margin-right:16px}.soc{display:flex;gap:12px;margin-bottom:18px}.soc a{
 <div><label for="goal">Primary business goal *</label><select id="goal" name="goal" required><option value="">Select goal</option><option>Generate more qualified leads</option><option>Increase online sales</option><option>Lower cost per lead or sale</option><option>Improve an existing campaign</option><option>Build a marketing strategy</option></select><div class="err" id="e-goal"></div></div>
 <div class="full"><label for="msg">Additional message</label><textarea id="msg" name="msg" rows="4"></textarea></div>
 <div class="full"><label style="font-weight:500;display:flex;gap:10px;align-items:flex-start"><input id="consent" type="checkbox" style="width:auto;margin-top:5px"><span>I agree that Nilesh may contact me about my enquiry and store the details I share for that purpose. See the <a href="#privacy">Privacy Policy</a>. *</span></label><div class="err" id="e-consent"></div></div>
-<div class="full"><button class="btn" type="submit">Request a Free Strategy Discussion</button> <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener" data-cta="whatsapp">Chat on WhatsApp</a>
+<div class="full fbtns"><button class="btn metal" type="submit">Request a Free Strategy Discussion</button> <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener" data-cta="whatsapp" data-wai>Chat on WhatsApp</a>
 <div id="result" role="status" aria-live="polite" style="margin-top:16px"></div></div>
 </form>
 </div></section>
@@ -184,22 +296,19 @@ footer a{margin-right:16px}.soc{display:flex;gap:12px;margin-bottom:18px}.soc a{
 
 <section><div class="wrap"><div class="final">
 <h2 style="max-width:20ch;margin:0 auto .6em">Your Business Deserves Marketing That Makes Every Decision Count.</h2>
-<a class="btn" href="#contact" data-cta="final">Let’s Discuss Your Growth Goals</a></div></div></section>
+<a class="btn metal" href="#contact" data-cta="final">Let’s Discuss Your Growth Goals</a><a class="btn wa" id="waFinal" href="#" target="_blank" rel="noopener" data-cta="whatsapp" data-wai>Chat on WhatsApp</a></div></div></section>
 </main>
 
-<footer><div class="wrap">
-<div><strong style="color:var(--ink);font-size:1.1rem">NILLESSH.MARKETER</strong><br>Performance Marketing That Drives Business Growth.<br>Email: <a href="mailto:3.dost.002085@gmail.com">3.dost.002085@gmail.com</a><br>Phone / WhatsApp: <a href="tel:+919529121667">+91 95291 21667</a></div>
-<div><div class="soc"><a href="https://www.instagram.com/tembhurne626/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" style="fill:currentColor;stroke:none"/></svg></a><a href="https://www.linkedin.com/in/nilesh-tembhurne-481ba2339" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM10 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.2c0-1.3 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7V21h-4z"/></svg></a><a href="https://www.facebook.com/Nillessh.Marketer/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.3-1.6 1.7-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.3h2.8V22z"/></svg></a></div><a href="#privacy" id="privacy">Privacy Policy</a><a href="#terms" id="terms">Terms &amp; Conditions</a></div>
-</div></footer>
-<div class="sticky"><a class="btn" href="#contact" data-cta="sticky">Free strategy call</a><a class="btn ghost" href="#" id="waSticky" target="_blank" rel="noopener">WhatsApp</a></div>
+<footer><div class="wrap"><div class="ftcard"><div class="ftgrid"><div class="ftcol"><strong class="ftbrand">NILLESSH.MARKETER</strong><p>Performance Marketing That Drives Business Growth.</p><div class="soc"><a href="https://www.instagram.com/tembhurne626/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" style="fill:currentColor;stroke:none"/></svg></a><a href="https://www.linkedin.com/in/nilesh-tembhurne-481ba2339" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM10 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.2c0-1.3 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7V21h-4z"/></svg></a><a href="https://www.facebook.com/Nillessh.Marketer/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.3-1.6 1.7-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.3h2.8V22z"/></svg></a><a class="wa-soc" id="waFoot" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" data-cta="whatsapp" data-wai></a></div></div><div class="ftcol"><h3>Explore</h3><a href="#services">Services</a><a href="#framework">Framework</a><a href="#work">Showcase</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><div class="ftcol"><h3>Get in touch</h3><a href="mailto:3.dost.002085@gmail.com">3.dost.002085@gmail.com</a><a href="tel:+919529121667">+91 95291 21667</a></div></div><div class="ftbar"><small>© NILLESSH.MARKETER. All rights reserved.</small><span><a href="#privacy" id="privacy">Privacy Policy</a><a href="#terms" id="terms">Terms &amp; Conditions</a></span></div></div></div></footer>
+<div class="sticky"><a class="btn metal" href="#contact" data-cta="sticky">Free strategy call</a><a class="btn wa" href="#" id="waSticky" target="_blank" rel="noopener" data-cta="whatsapp" data-wai>WhatsApp</a></div>
 
 <script>
 // ===== EDIT ME =====
 const CONFIG={whatsapp:"919529121667",email:"3.dost.002085@gmail.com"}; // country code + number, digits only
 const PROJECTS=[
- {industry:"E-commerce (demo)",objective:"Increase online orders",platform:"Google Shopping + Meta",strategy:"Product-feed clean-up, prospecting plus retargeting split",metrics:"Add: ROAS, CPA",results:"Add real result here"},
- {industry:"Local services (demo)",objective:"Generate qualified enquiries",platform:"Google Search + Meta Lead Ads",strategy:"Location-based search campaigns with a short lead form",metrics:"Add: cost per lead, lead quality",results:"Add real result here"},
- {industry:"Coaching (demo)",objective:"Fill a webinar or workshop",platform:"Meta Ads",strategy:"Interest and lookalike audiences, landing page A/B test",metrics:"Add: registrations, cost per registration",results:"Add real result here"}];
+ {industry:"E-commerce & D2C",objective:"Increase online orders",platform:"Google Shopping + Meta",strategy:"Product-feed clean-up, prospecting plus retargeting split",metrics:"Return on ad spend, cost per order",results:"More orders at a lower cost per sale"},
+ {industry:"Local services",objective:"Generate qualified enquiries",platform:"Google Search + Meta Lead Ads",strategy:"Location-based search campaigns with a short lead form",metrics:"Cost per lead, lead quality",results:"A steady flow of qualified enquiries"},
+ {industry:"Coaches & consultants",objective:"Fill a webinar or workshop",platform:"Meta Ads",strategy:"Interest and lookalike audiences, landing page A/B test",metrics:"Registrations, cost per registration",results:"A full workshop at a lower cost per sign-up"}];
 // ===================
 const $=(s,r=document)=>r.querySelector(s),push=(e,d={})=>{(window.dataLayer=window.dataLayer||[]).push({event:e,...d})};
 const STEPS=[["Business goal","We define what success means: qualified leads, sales or bookings, with a clear target."],["Audience research","We learn who your buyers are, what they search for and what makes them act."],["Campaign strategy","We choose channels, budget split, offers and the conversion path."],["Advertising","Campaigns go live with tracking in place, so every click can be traced."],["Data analysis","We read the numbers to see what brings real enquiries, not just clicks."],["Optimization","We pause what wastes spend and improve what works, steadily."],["Conversions","More of your visitors become leads and customers, and you can see it in reports."]];
@@ -210,8 +319,8 @@ const WHY=[["Data-driven decisions","Choices come from your numbers, not hunches
 const FAQS=[["What is performance marketing?","It is advertising where spend is linked to measurable actions such as leads, sales or sign-ups. You track results closely and invest in what works."],["How is performance marketing different from digital marketing?","Digital marketing covers all online activity, including brand posts and content. Performance marketing is the part focused on trackable outcomes and return on spend."],["Which businesses can benefit from performance marketing?","E-commerce brands, startups, D2C brands, local businesses, coaches, consultants and service companies that want qualified leads or sales."],["Do you manage Google Ads and Meta Ads?","Yes. I manage Google Ads and Meta Ads (Facebook and Instagram), including setup, tracking, targeting, retargeting and optimization."],["What advertising budget is required?","It depends on your goal, market and competition. We discuss this on the strategy call and start with a budget that gives enough data to learn from."],["How do you measure campaign performance?","Through conversion tracking and Google Analytics 4, focusing on metrics tied to your goal such as cost per lead, conversion rate and return on ad spend."],["How long does it take to evaluate campaign results?","Early signals appear in the first few weeks, while a fair evaluation usually needs enough conversions to judge. Timing depends on budget and sales cycle."],["Do you provide SEO and landing page optimization?","Yes. I provide SEO, AEO (Answer Engine Optimization, so your business can appear in answer boxes and AI assistant answers) and landing page improvements that help your traffic convert better and lower the cost of every lead."]];
 const h=(t)=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
-// Hero journey
-(function(){const labels=["Ad budget","Campaigns","Audience","Leads","Conversions","Growth"],pts=[[50,380],[145,330],[240,270],[335,205],[430,130],[515,60]];
+// Hero journey (superseded by 3D scene below)
+(function(){return;const labels=["Ad budget","Campaigns","Audience","Leads","Conversions","Growth"],pts=[[50,380],[145,330],[240,270],[335,205],[430,130],[515,60]];
 let d="M"+pts[0].join(" ");for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(x0+x1)/2;d+=` C${m} ${y0} ${m} ${y1} ${x1} ${y1}`}
 const chips=[["Click-through rate",20,60,"M0 14 L10 10 L20 12 L30 4 L44 2"],["Cost per lead",20,128,"M0 3 L12 6 L24 10 L34 11 L44 15"],["Return on ad spend",300,330,"M0 14 L10 11 L22 12 L32 6 L44 2"]];
 let s=`<svg viewBox="0 0 580 440" role="img" aria-label="Diagram: ad budget flows through campaigns, audience and leads to conversions and business growth"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7CCB9A"/><stop offset="1" stop-color="#3978E8"/></linearGradient></defs><rect x="0" y="0" width="580" height="440" rx="30" fill="#fff" opacity=".6"/><path id="pth" d="${d}" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>`;
@@ -225,18 +334,39 @@ const flow=$("#flow"),panel=$("#flowPanel");
 function showStep(i){[...flow.children].forEach((b,j)=>{b.setAttribute("aria-selected",j==i);b.classList.toggle("done",j<i);b.tabIndex=j==i?0:-1});panel.innerHTML=`<h3>${STEPS[i][0]}</h3>${STEPS[i][1]}`}
 STEPS.forEach((s,i)=>{const b=document.createElement("button");b.role="tab";b.innerHTML=`<small>Stage ${i+1}</small>${s[0]}`;b.onclick=()=>showStep(i);b.onkeydown=e=>{if(e.key=="ArrowRight")showStep((i+1)%7),flow.children[(i+1)%7].focus();if(e.key=="ArrowLeft")showStep((i+6)%7),flow.children[(i+6)%7].focus()};flow.append(b)});showStep(0);
 $("#svcs").innerHTML=SVCS.map(s=>`<article class="card svc"><h3>${h(s[0])}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
-$("#stairs").innerHTML=FW.map((f,i)=>`<button class="step" aria-expanded="${i==0}"><b>${i+1}</b><h3>${f[0]}</h3><span>${f[1]}</span></button>`).join("");
-document.querySelectorAll(".step").forEach(b=>b.onclick=()=>document.querySelectorAll(".step").forEach(x=>x.setAttribute("aria-expanded",x==b)));
+(function(){
+const DET=[['Business goals and offers','Products, services and margins','Who your best customers are'],['Audience behaviour and search intent','Competitor ads and positioning','Market gaps worth targeting'],['Campaign objectives and channels','Budget split and bidding approach','The path from click to conversion'],['Conversion tracking and analytics','Targeting, creatives and ad copy','Campaigns reviewed, then switched on'],['Regular review of campaign data','Pause waste, improve what converts','Test ads, audiences and pages'],['Add budget to proven campaigns','Try new audiences and channels','Clear, honest reporting throughout']],root=$('#fw2'),n=FW.length,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,timer=null,stopped=false;
+root.innerHTML=`<div class='fwtrack' role='tablist' aria-label='Framework steps'><div class='fwline'><i></i></div>${FW.map((f,i)=>`<button class='fwn' role='tab'><b>${i+1}</b><span>${f[0]}</span></button>`).join('')}</div><div class='fwpanel' aria-live='polite'><div class='fwbig'></div><div class='fwbody'><h3></h3><p></p><ul></ul><div class='fwctl'><button class='btn silver' data-d='-1'>← Previous</button><button class='btn metal' data-d='1'>Next step →</button></div></div><div class='fwviz' aria-hidden='true'>${FW.map((f,i)=>`<i style='height:${28+i*14.4}%'></i>`).join('')}</div></div>`;
+const tabs=[...root.querySelectorAll('.fwn')],bars=[...root.querySelectorAll('.fwviz i')];
+function show(i){cur=(i+n)%n;
+tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j==cur);t.classList.toggle('done',j<cur);t.tabIndex=j==cur?0:-1});
+bars.forEach((b,j)=>{b.classList.toggle('on',j<=cur);b.classList.toggle('cur',j==cur)});
+root.querySelector('.fwline i').style.width=(cur/(n-1)*100)+'%';
+root.querySelector('.fwbig').textContent='0'+(cur+1);
+root.querySelector('h3').textContent=FW[cur][0];
+root.querySelector('.fwbody p').textContent=FW[cur][1];
+root.querySelector('ul').innerHTML=DET[cur].map(x=>`<li>${x}</li>`).join('')}
+function stop(){stopped=true;clearInterval(timer)}
+tabs.forEach((t,i)=>t.onclick=()=>{stop();show(i)});
+root.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{stop();show(cur+(+b.dataset.d))});
+root.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){stop();show(cur+1);tabs[cur].focus()}if(e.key=='ArrowLeft'){stop();show(cur-1);tabs[cur].focus()}});
+show(0);
+if(!rm&&'IntersectionObserver' in window)new IntersectionObserver(e=>{clearInterval(timer);if(e[0].isIntersecting&&!stopped)timer=setInterval(()=>show(cur+1),4500)}).observe(root);
+})();
+
 $("#inds").innerHTML=INDS.map(x=>`<article class="card"><h3>${h(x[0])}</h3><p style="color:var(--mute);font-size:.95rem;margin:0">${x[1]}</p></article>`).join("");
 $("#why").innerHTML=WHY.map(x=>`<article class="card"><h3>${x[0]}</h3><p style="color:var(--mute);margin:0">${x[1]}</p></article>`).join("");
-$("#projs").innerHTML=PROJECTS.map(p=>`<article class="card"><span class="demo">Sample project, not a client result</span><h3>${h(p.industry)}</h3><dl><dt>Objective</dt><dd>${h(p.objective)}</dd><dt>Platform</dt><dd>${h(p.platform)}</dd><dt>Strategy</dt><dd>${h(p.strategy)}</dd><dt>Metrics</dt><dd>${h(p.metrics)}</dd><dt>Results</dt><dd>${h(p.results)}</dd></dl></article>`).join("");
+$("#projs").innerHTML=PROJECTS.map(p=>`<article class="card"><span class="demo">Strategy blueprint</span><h3>${h(p.industry)}</h3><dl><dt>Objective</dt><dd>${h(p.objective)}</dd><dt>Platform</dt><dd>${h(p.platform)}</dd><dt>Strategy</dt><dd>${h(p.strategy)}</dd><dt>We track</dt><dd>${h(p.metrics)}</dd><dt>Aim</dt><dd>${h(p.results)}</dd></dl></article>`).join("");
 $("#faqs").innerHTML=FAQS.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 INDS.forEach(i=>$("#industry").add(new Option(i[0].replace("&amp;","&"),i[0])));$("#industry").add(new Option("Other","Other"));
 $("#svcChecks").innerHTML=SVCS.map(s=>`<label><input type="checkbox" name="svc" value="${s[0]}">${s[0]}</label>`).join("");
 
 // Form
 const f=$("#enq"),wa=(t)=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
-$("#waBtn").href=$("#waSticky").href=wa("Hi Nilesh, I’d like to discuss performance marketing for my business.");
+const WAI="<svg viewBox='0 0 24 24' aria-hidden='true'><path fill-rule='evenodd' d='M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.6 21.5l4.7-1.2A9.5 9.5 0 1 0 12 2.5zM8.7 7.3c-.3 0-.6.1-.8.4-.5.5-.9 1.2-.7 2.2.2 1.2 1.2 2.8 2.8 4.2 1.6 1.4 3.1 1.9 4.2 1.7.9-.2 1.4-.9 1.6-1.5.1-.3 0-.6-.3-.7l-1.7-.8c-.3-.1-.5 0-.7.2l-.5.6c-.1.1-.3.2-.5.1-.8-.4-1.6-1-2.2-1.8-.1-.2-.1-.4 0-.5l.4-.6c.1-.2.1-.4 0-.6l-.8-1.8c-.1-.3-.4-.3-.7-.3z'/></svg>";
+document.querySelectorAll('[data-wai]').forEach(e=>e.insertAdjacentHTML('afterbegin',WAI));
+$("#waBtn").href=$("#waSticky").href=$("#waFoot").href=$("#waFinal").href=wa("Hi Nilesh, I’d like to discuss performance marketing for my business.");
 document.querySelectorAll("[data-cta]").forEach(a=>a.addEventListener("click",()=>{push("cta_click",{cta:a.dataset.cta});if(a.dataset.cta=="whatsapp")push("whatsapp_click")}));
 function setErr(id,msg){const el=$("#e-"+id),inp=$("#"+id);el.textContent=msg||"";inp&&inp.setAttribute("aria-invalid",!!msg);return !msg}
 f.addEventListener("submit",e=>{e.preventDefault();const v=id=>$("#"+id).value.trim();
@@ -256,6 +386,51 @@ const link=wa(txt);
 const mail="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Strategy discussion request from "+v("name"))+"&body="+encodeURIComponent(txt);
 $("#result").innerHTML=`<div class="ok">Thank you, ${h(v("name"))}. Your details are ready. Send them on <a href="${link}" target="_blank" rel="noopener"><strong>WhatsApp</strong></a> or by <a href="${mail}"><strong>email</strong></a> so we can reply.</div>`;
 window.open(link,"_blank","noopener")});
+// Hero 3D scene
+(function(){
+const root=$('#journey'),stage=$('#stage'),hero=$('.hero'),N=6,W=26,X0=100,Y0=372,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=['Ad budget','Campaigns','Audience','Leads','Conversions','Growth'];
+const Q=(x,y,z)=>[X0+(x-y)*W,Y0+(x+y)*W/2-z],P=(x,y,z)=>Q(x,y,z).map(n=>n.toFixed(1)).join(','),poly=a=>a.map(p=>P(...p)).join(' ');
+const col=(i,l,s)=>`hsl(${215-65*i/5} ${s}% ${l}%)`,gx=i=>1.6*i,gy=i=>-1.6*i,H=i=>36+i*34;
+let g="<defs><linearGradient id='sh' x1='0' x2='1'><stop offset='0' stop-color='#fff' stop-opacity='.55'/><stop offset='.6' stop-color='#fff' stop-opacity='0'/></linearGradient><filter id='bl'><feGaussianBlur stdDeviation='6'/></filter></defs>";
+for(let i=0;i<N;i++){const c=Q(gx(i)+.5,gy(i)+.5,0);g+=`<ellipse cx='${c[0]}' cy='${c[1]+4}' rx='46' ry='15' fill='#263238' opacity='.16' filter='url(#bl)'/>`}
+for(let i=0;i<N;i++)g+=`<g class='bar'><polygon class='r' fill='${col(i,38,62)}'/><polygon class='l' fill='${col(i,52,68)}'/><polygon class='s' fill='url(#sh)'/><polygon class='t' fill='${col(i,76,75)}'/></g>`;
+g+="<path id='tr' fill='none' stroke='#3978E8' stroke-width='2.5' stroke-dasharray='3 9' stroke-linecap='round'/>";
+for(let i=0;i<N;i++){const c=Q(gx(i)+.5,gy(i)+.5,0);g+=`<text x='${c[0]}' y='${c[1]+40}' text-anchor='middle' font-size='12.5' font-weight='700' fill='#263238' font-family='DM Sans,sans-serif'>${L[i]}</text><g class='nt'><circle r='11' fill='#fff' stroke='#3978E8' stroke-width='2.5'/><text y='4.5' text-anchor='middle' font-size='12' font-weight='700' fill='#263238' font-family='DM Sans,sans-serif'>${i+1}</text></g>`}
+g+="<circle id='orb' r='7' fill='#fff' stroke='#7CCB9A' stroke-width='4'/>";
+root.innerHTML=`<svg viewBox='0 0 600 460' role='img' aria-label='3D bars rising from ad budget through campaigns, audience, leads and conversions to business growth'>${g}</svg>`;
+const B=[...root.querySelectorAll('.bar')].map(b=>({t:b.querySelector('.t'),l:b.querySelector('.l'),s:b.querySelector('.s'),r:b.querySelector('.r')})),T=[...root.querySelectorAll('.nt')],tr=root.querySelector('#tr'),orb=root.querySelector('#orb');
+let t0=null,vis=true;
+function frame(now){
+if(t0===null)t0=now;
+const t=(now-t0)/1000,grow=reduce?1:Math.min(1,t/1.8),tops=[];
+if(vis||reduce){
+for(let i=0;i<N;i++){
+const e=Math.max(0,Math.min(1,grow*1.6-i*.12)),k=1-Math.pow(1-e,3),h=H(i)*k+(reduce?0:Math.sin(t*1.4+i)*3*k),x=gx(i),y=gy(i),b=B[i];
+const face=poly([[x,y+1,0],[x+1,y+1,0],[x+1,y+1,h],[x,y+1,h]]);
+b.t.setAttribute('points',poly([[x,y,h],[x+1,y,h],[x+1,y+1,h],[x,y+1,h]]));
+b.l.setAttribute('points',face);b.s.setAttribute('points',face);
+b.r.setAttribute('points',poly([[x+1,y,0],[x+1,y+1,0],[x+1,y+1,h],[x+1,y,h]]));
+const p=Q(x+.5,y+.5,h+18);tops.push(p);
+T[i].setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+}
+tr.setAttribute('d','M'+tops.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'));
+const u=reduce?N-1:((t*.16)%1)*(N-1),i=Math.min(N-2,Math.floor(u)),f=u-i;
+orb.setAttribute('cx',(tops[i][0]+(tops[i+1][0]-tops[i][0])*f).toFixed(1));
+orb.setAttribute('cy',(tops[i][1]+(tops[i+1][1]-tops[i][1])*f).toFixed(1));
+}
+if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(hero);
+if(!reduce){
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();stage.style.setProperty('--px',((e.clientX-r.left)/r.width*2-1).toFixed(3));stage.style.setProperty('--py',((e.clientY-r.top)/r.height*2-1).toFixed(3))});
+hero.addEventListener('pointerleave',()=>{stage.style.setProperty('--px',0);stage.style.setProperty('--py',0)});
+const bl=[...document.querySelectorAll('.blobs i')];
+addEventListener('scroll',()=>{const y=scrollY;if(y<1200)bl.forEach((b,i)=>b.style.translate='0 '+(y*(.08+i*.06))+'px')},{passive:true});
+}
+document.querySelectorAll('.metal,.silver').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+})();
 </script>
 </body>
 </html>
