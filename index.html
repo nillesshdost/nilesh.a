@@ -18,6 +18,18 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1696366518519576&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script>
+const CAPI_URL="https://meta-capi.3-dost-002085.workers.dev/";
+function capiTrack(name,custom,user){
+ try{
+  var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random();
+  var ck=function(n){var m=document.cookie.match("(^|;)\\s*"+n+"=([^;]+)");return m?m[2]:undefined};
+  if(window.fbq)fbq("track",name,custom||{},{eventID:id});
+  var body=Object.assign({event_name:name,event_id:id,url:location.href,fbp:ck("_fbp"),fbc:ck("_fbc"),custom_data:custom||{}},user||{});
+  fetch(CAPI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true});
+ }catch(e){}
+}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NILLESSH.MARKETER | Performance Marketing That Drives Business Growth</title>
