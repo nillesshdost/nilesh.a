@@ -419,7 +419,7 @@ if(!ok){const bad=f.querySelector("[aria-invalid=true],#consent:not(:checked)");
 const svc=[...f.querySelectorAll("[name=svc]:checked")].map(x=>x.value).join(", ")||"Not specified";
 const txt=`New enquiry\nName: ${v("name")}\nEmail: ${v("email")}\nPhone: ${v("phone")}\nBrand: ${v("brand")}\nIndustry: ${v("industry")||"-"}\nWebsite: ${v("url")||"-"}\nServices: ${svc}\nBudget: ${v("budget")||"-"}\nGoal: ${v("goal")}\nMessage: ${v("msg")||"-"}`;
 push("generate_lead",{form:"strategy_discussion"});
-try{window.gtag&&gtag("event","generate_lead");window.fbq&&fbq("track","Lead")}catch(_){}
+try{window.gtag&&gtag("event","generate_lead");capiTrack("Lead",{},{email:v("email"),phone:v("phone")})}catch(_){}
 const link=wa(txt);
 const mail="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Strategy discussion request from "+v("name"))+"&body="+encodeURIComponent(txt);
 const btn=f.querySelector('[type=submit]'),res=$('#result'),nm=v('name'),data={_subject:'New strategy enquiry from '+nm,_captcha:'false',_template:'table',_honey:'',_replyto:v('email'),name:nm,email:v('email'),phone:v('phone'),brand:v('brand'),industry:v('industry')||'-',website:v('url')||'-',services:svc,budget:v('budget')||'-',goal:v('goal'),message:v('msg')||'-'};
