@@ -48,25 +48,6 @@ function capiTrack(name,custom,user){
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','PIXEL_ID');fbq('track','PageView');</script>
 -->
-<script>
-(function(){
- var dl=window.dataLayer=window.dataLayer||[];
- var orig=dl.push.bind(dl);
- dl.push=function(){
-  try{
-   var o=arguments[0]||{};
-   if(o.event==="generate_lead"){
-    var e=document.getElementById("email"),p=document.getElementById("phone");
-    capiTrack("Lead",{},{email:e?e.value:"",phone:p?p.value:""});
-   }
-   if(o.event==="whatsapp_click"){
-    capiTrack("Contact",{content_name:"WhatsApp click"});
-   }
-  }catch(x){}
-  return orig.apply(dl,arguments);
- };
-})();
-</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NILLESSH.MARKETER","telephone":"+919529121667","email":"3.dost.002085@gmail.com","sameAs":["https://www.instagram.com/tembhurne626/","https://www.linkedin.com/in/nilesh-tembhurne-481ba2339","https://www.facebook.com/Nillessh.Marketer/"],"description":"Google Ads, Meta Ads, SEO, analytics and landing page optimization for growing businesses.","serviceType":["Google Ads Management","Meta Ads Management","Search Engine Optimization","Performance Analytics","Landing Page Optimization","Marketing Strategy"],"areaServed":"IN","founder":{"@type":"Person","name":"Nilesh"}}</script>
 <style>
 :root{--bg:#F8F9F6;--sky:#DCEBFA;--green:#7CCB9A;--ink:#263238;--blue:#3978E8;--blue-d:#2B63CF;--mute:#55656d;--line:#d9e2e6;--r:22px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
